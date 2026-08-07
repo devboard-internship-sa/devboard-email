@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DevBoard{% endblock %}</title>
+</head>
+<body style="margin:0;padding:40px 20px;background:#f5f7fa;font-family:Arial,Helvetica,sans-serif;color:#333;">
+
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+    <tr>
+        <td align="center">
+
+            <table role="presentation"
+                   width="600"
+                   cellspacing="0"
+                   cellpadding="0"
+                   style="background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;">
+
+                <tr>
+                    <td style="padding:40px;">
+
+                        <h2 style="margin:0 0 24px;font-size:28px;color:#111827;">
+                            {% block heading %}{% endblock %}
+                        </h2>
+
+                        {% block content %}{% endblock %}
+
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:20px 40px;border-top:1px solid #e5e7eb;font-size:13px;color:#9ca3af;">
+                        DevBoard
+                    </td>
+                </tr>
+
+            </table>
+
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
