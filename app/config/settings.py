@@ -1,11 +1,20 @@
-from pydantic import Field
+from pydantic import EmailStr, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     DEVBOARD_AUTH_URL: str = Field(..., min_length=1)
-    SENDER_EMAIL: str = Field(default="stoicamaria180@gmail.com")
-    APP_PASSWORD: str = Field(..., min_length=16)
+    FRONTEND_URL: str = Field(default="app", min_length=1)
+
+    EMAILS_FROM_EMAIL: EmailStr = Field(default="sgrd.suport@gmail.com")
+    EMAILS_FROM_NAME: str = Field(default="DevBoard")
+
+    SMTP_HOST: str = Field(default="smtp.gmail.com")
+    SMTP_PORT: int = Field(default=587)
+
+    SMTP_USER: EmailStr
+    SMTP_PASSWORD: SecretStr
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
