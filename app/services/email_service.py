@@ -34,7 +34,7 @@ class EmailService:
             username=settings.SMTP_USER,
             password=settings.SMTP_PASSWORD.get_secret_value(),
             start_tls=True,
-            tls_context=tls_context,  
+            tls_context=tls_context,
         )
 
     @classmethod
@@ -50,5 +50,25 @@ class EmailService:
         await cls._send_email(
             to_email=to_email,
             subject="Password reset request",
+            html_content=html_content,
+        )
+
+    @classmethod
+    async def send_email_validation_email(
+        cls, to_email: str, email_validation_token: str
+    ) -> None:
+        template = jinja_env.get_template("email_validation.html")
+        validation_url = (
+            f"{settings.FRONTEND_URL}/email-validate?token={email_validation_token}"
+        )
+
+        html_content = template.render(
+            user_email=to_email,
+            reset_url=validation_url,
+        )
+
+        await cls._send_email(
+            to_email=to_email,
+            subject="Email validation request",
             html_content=html_content,
         )

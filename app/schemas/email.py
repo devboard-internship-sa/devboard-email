@@ -2,7 +2,7 @@ from pydantic import BaseModel, EmailStr
 
 
 class EmailWithTokenRequest(BaseModel):
-    reset_token: str
+    token: str
     email: EmailStr
 
 class EmailMessageResponse(BaseModel):

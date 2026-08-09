@@ -1,0 +1,36 @@
+{% extends "base_email.html" %} {% block title %}Email Validation{% endblock %}
+{% block heading %} Email validation request {% endblock %} {% block content %}
+
+<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6">
+  Hello <strong>{{ user_email }}</strong>,
+</p>
+
+<p style="margin: 0 0 30px; font-size: 16px; line-height: 1.6; color: #4b5563">
+  You requested to validate your email. Click the button below to complete the
+  process.
+</p>
+
+<table role="presentation" cellspacing="0" cellpadding="0" align="center">
+  <tr>
+    <td bgcolor="#2563eb" style="border-radius: 6px">
+      <a
+        href="{{ reset_url }}"
+        style="
+          display: inline-block;
+          padding: 14px 28px;
+          color: #fff;
+          text-decoration: none;
+          font-weight: 600;
+        "
+      >
+        Validate email
+      </a>
+    </td>
+  </tr>
+</table>
+
+<p style="margin: 32px 0 0; font-size: 15px; line-height: 1.6; color: #6b7280">
+  If you didn't request this, you can safely ignore this email.
+</p>
+
+{% endblock %}

@@ -14,7 +14,21 @@ async def forgot_password(
     background_tasks.add_task(
         EmailService.send_password_reset_email,
         to_email=payload.email,
-        reset_token=payload.reset_token,
+        reset_token=payload.token,
     )
 
     return {"message": "If that email exists, a reset link has been sent."}
+
+
+@router.post("/validate", response_model=EmailMessageResponse)
+async def email_validation(
+    payload: EmailWithTokenRequest, background_tasks: BackgroundTasks
+):
+    """Sends emails for validating user."""
+    background_tasks.add_task(
+        EmailService.send_email_validation_email,
+        to_email=payload.email,
+        email_validation_token=payload.token,
+    )
+
+    return {"message": "If that email exists, a validation link has been sent."}
