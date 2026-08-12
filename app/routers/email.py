@@ -1,9 +1,14 @@
-from fastapi import APIRouter, BackgroundTasks
+from fastapi import APIRouter, BackgroundTasks, Depends
 
+from app.config.internal import verify_internal_service_key
 from app.schemas.email import EmailMessageResponse, EmailWithTokenRequest
 from app.services.email_service import EmailService
 
-router = APIRouter(prefix="/api/email", tags=["Email"])
+router = APIRouter(
+    prefix="/api/email",
+    tags=["Email"],
+    dependencies=[Depends(verify_internal_service_key)],
+)
 
 
 @router.post("/password/reset", response_model=EmailMessageResponse)
