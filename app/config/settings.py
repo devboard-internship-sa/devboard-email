@@ -3,6 +3,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    INTERNAL_SERVICE_SECRET: SecretStr = Field(..., min_length=32)
+
     DEVBOARD_AUTH_URL: str = Field(..., min_length=1)
     FRONTEND_URL: str = Field(default="app", min_length=1)
 
