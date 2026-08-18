@@ -1,7 +1,11 @@
 from fastapi import APIRouter, BackgroundTasks, Depends
 
 from app.config.internal import verify_internal_service_key
-from app.schemas.email import EmailMessageResponse, EmailWithTokenRequest
+from app.schemas.email import (
+    EmailAssignMemberRequest,
+    EmailMessageResponse,
+    EmailWithTokenRequest,
+)
 from app.services.email_service import EmailService
 
 router = APIRouter(
@@ -37,3 +41,13 @@ async def email_validation(
     )
 
     return {"message": "If that email exists, a validation link has been sent."}
+
+
+@router.post("/member-assign", response_model=EmailMessageResponse)
+async def member_assign(
+    payload: EmailAssignMemberRequest, background_tasks: BackgroundTasks
+):
+    """Sends emails for member assignment."""
+    background_tasks.add_task(EmailService.send_member_assign_email, data=payload)
+
+    return {"message": "If that email exists, a notification has been sent."}
