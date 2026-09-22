@@ -3,6 +3,7 @@ import socket
 from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.config.logging import logger
 from app.config.settings import settings
 from app.routers import email
 
@@ -37,7 +38,8 @@ async def health_check():
             pass
         return {"status": "healthy", "service": "email"}
     except Exception as e:
+        logger.warning(f"SMTP server unreachable: {str(e)}")
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=f"SMTP server unreachable: {str(e)}",
+            detail="SMTP server unreachable.",
         )
