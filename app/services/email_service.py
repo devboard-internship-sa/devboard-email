@@ -65,7 +65,7 @@ class EmailService:
 
         html_content = template.render(
             user_email=to_email,
-            reset_url=validation_url,
+            validation_url=validation_url,
         )
 
         await cls._send_email(
